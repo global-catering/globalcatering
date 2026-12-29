@@ -47,3 +47,14 @@ for (let i = 0; i < count; i++) {
 }
 if (images !== 30) throw new Error(`Expected 30 image files, got ${images}`);
 console.log(`Prepared ${files} website files, including all ${images} images.`);
+
+// Apply the latest site files after unpacking the original image-complete package.
+const updates = JSON.parse(readFileSync('site-update.json', 'utf8'));
+for (const [relative, content] of Object.entries(updates)) {
+  if (!relative.startsWith('src/') || relative.split('/').some(p => p === '..' || p.startsWith('.')) || relative.includes('\\') || typeof content !== 'string') throw new Error('Unsafe update path');
+  const target = resolve(root, relative);
+  if (!target.startsWith(root + sep)) throw new Error('Update outside project');
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, content);
+}
+console.log(`Applied ${Object.keys(updates).length} updated site files.`);
