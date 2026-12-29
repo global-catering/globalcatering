@@ -1,0 +1,6 @@
+{
+  "name": "global-catering-vercel",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build" }
+}

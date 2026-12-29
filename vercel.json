@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "node bootstrap.mjs && bun install --frozen-lockfile",
+  "buildCommand": "NITRO_PRESET=vercel bun run build"
+}
