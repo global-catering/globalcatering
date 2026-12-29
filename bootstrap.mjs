@@ -58,3 +58,7 @@ for (const [relative, content] of Object.entries(updates)) {
   writeFileSync(target, content);
 }
 console.log(`Applied ${Object.keys(updates).length} updated site files.`);
+
+// Give the House photo a normal self-hosted address, independent of asset proxy paths.
+mkdirSync('public/images', { recursive: true });
+writeFileSync('public/images/house-banquet-hall-v2.jpg', readFileSync('public/__l5e/assets-v1/a4e5d25d-0463-4d1c-b774-a8771253d91b/banquet-hall.jpg'));
